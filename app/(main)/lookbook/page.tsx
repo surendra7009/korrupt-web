@@ -42,29 +42,21 @@ const LOOKBOOK_ITEMS = [
 
 export default function LookbookPage() {
     return (
-        <main className="min-h-screen bg-black pt-24 pb-16 relative overflow-hidden">
-            {/* Background effects */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute inset-0" style={{
-                    backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)`
-                }} />
-            </div>
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[128px] animate-pulse" />
-
+        <main className="min-h-screen bg-background pt-24 pb-16 relative overflow-hidden">
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-20">
                     <div className="flex items-center justify-center gap-3 mb-6">
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                        <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                        <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                             Volume 01
                         </p>
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white uppercase tracking-tighter text-center mb-6 bg-gradient-to-r from-white via-zinc-300 to-white bg-clip-text">
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-foreground uppercase tracking-tighter text-center mb-6">
                         Lookbook
                     </h1>
-                    <p className="text-center text-zinc-500 max-w-2xl mx-auto text-lg">
+                    <p className="text-center text-muted-foreground max-w-2xl mx-auto text-lg">
                         Visual narratives from the outliers. Explore our latest collections through the lens of disruption.
                     </p>
                 </div>
@@ -78,27 +70,24 @@ export default function LookbookPage() {
                         >
                             {/* Image */}
                             <div className={`relative ${idx % 2 === 1 ? "lg:col-start-2" : ""}`}>
-                                {/* Glow effect */}
-                                <div className="absolute -inset-4 bg-gradient-to-r from-red-500/20 to-white/20 rounded blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                                <div className="relative aspect-[4/5] overflow-hidden bg-zinc-950 border-2 border-white/10 group-hover:border-white/30 transition-all duration-500">
+                                <div className="relative aspect-[4/5] overflow-hidden bg-card border border-border group-hover:border-foreground/30 transition-all duration-500 shadow-lg group-hover:shadow-xl">
                                     <Image
                                         src={item.image}
                                         alt={item.title}
                                         fill
                                         sizes="(max-width: 1024px) 100vw, 50vw"
-                                        className="object-cover grayscale group-hover:grayscale-0 scale-100 group-hover:scale-110 transition-all duration-700"
+                                        className="object-cover scale-100 group-hover:scale-110 transition-all duration-700"
                                     />
 
                                     {/* Corner accents */}
-                                    <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-white/30 group-hover:border-red-500 transition-colors" />
-                                    <div className="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-white/30 group-hover:border-red-500 transition-colors" />
-                                    <div className="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-white/30 group-hover:border-red-500 transition-colors" />
-                                    <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-white/30 group-hover:border-red-500 transition-colors" />
+                                    <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-foreground/20 group-hover:border-brand transition-colors" />
+                                    <div className="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-foreground/20 group-hover:border-brand transition-colors" />
+                                    <div className="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-foreground/20 group-hover:border-brand transition-colors" />
+                                    <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-foreground/20 group-hover:border-brand transition-colors" />
 
                                     {/* Number Badge */}
-                                    <div className="absolute top-6 left-6 px-4 py-2 bg-black/80 backdrop-blur border border-white/20">
-                                        <span className="text-xs font-mono font-bold text-red-500">
+                                    <div className="absolute top-6 left-6 px-4 py-2 bg-background/90 backdrop-blur border border-border">
+                                        <span className="text-xs font-mono font-bold text-brand">
                                             NO.{String(idx + 1).padStart(2, "0")}
                                         </span>
                                     </div>
@@ -108,17 +97,17 @@ export default function LookbookPage() {
                             {/* Text Content */}
                             <div className="space-y-8">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                    <span className="text-sm font-bold tracking-[0.3em] text-red-500 uppercase">
+                                    <div className="w-12 h-px bg-gradient-to-r from-brand to-transparent" />
+                                    <span className="text-sm font-bold tracking-[0.3em] text-brand uppercase">
                                         {item.subtitle}
                                     </span>
                                 </div>
 
-                                <h2 className="text-5xl md:text-7xl font-heading font-black text-white uppercase tracking-tighter leading-[0.9]">
+                                <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground uppercase tracking-tighter leading-[0.9]">
                                     {item.title}
                                 </h2>
 
-                                <p className="text-zinc-400 text-lg leading-relaxed max-w-md border-l-2 border-white/10 pl-6">
+                                <p className="text-muted-foreground text-lg leading-relaxed max-w-md border-l-2 border-border pl-6">
                                     {item.description}
                                 </p>
 
@@ -127,17 +116,17 @@ export default function LookbookPage() {
                                     {item.products.map((product) => (
                                         <span
                                             key={product}
-                                            className="px-4 py-2 border border-white/20 bg-white/5 text-xs uppercase tracking-wider text-white"
+                                            className="px-4 py-2 border border-border bg-card text-xs uppercase tracking-wider text-foreground"
                                         >
                                             {product}
                                         </span>
                                     ))}
                                 </div>
 
-                                {/* CTA - Matching existing pattern */}
+                                {/* CTA */}
                                 <Link
                                     href="/shop"
-                                    className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300"
+                                    className="inline-flex items-center gap-3 px-10 py-5 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300"
                                 >
                                     Shop The Look
                                     <ArrowRight className="w-5 h-5" />
@@ -149,32 +138,32 @@ export default function LookbookPage() {
 
                 {/* Premium Divider */}
                 <div className="flex items-center justify-center gap-4 py-24 opacity-30">
-                    <div className="w-24 h-px bg-gradient-to-r from-transparent to-white" />
-                    <Sparkles className="w-5 h-5 text-white" />
-                    <div className="w-24 h-px bg-gradient-to-l from-transparent to-white" />
+                    <div className="w-24 h-px bg-gradient-to-r from-transparent to-foreground" />
+                    <Sparkles className="w-5 h-5 text-foreground" />
+                    <div className="w-24 h-px bg-gradient-to-l from-transparent to-foreground" />
                 </div>
 
                 {/* Bottom CTA */}
-                <section className="text-center max-w-4xl mx-auto border-2 border-white/10 p-16 bg-zinc-950">
+                <section className="text-center max-w-4xl mx-auto border border-border p-16 bg-card">
                     <div className="flex items-center justify-center gap-3 mb-8">
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                        <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                        <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                             Join The Movement
                         </p>
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                     </div>
 
-                    <h2 className="text-4xl md:text-6xl font-heading font-black text-white uppercase tracking-tighter mb-6 bg-gradient-to-r from-white via-zinc-300 to-white bg-clip-text">
+                    <h2 className="text-4xl md:text-6xl font-heading font-black text-foreground uppercase tracking-tighter mb-6">
                         Own The Aesthetic
                     </h2>
-                    <p className="text-zinc-500 mb-10 text-lg max-w-xl mx-auto">
+                    <p className="text-muted-foreground mb-10 text-lg max-w-xl mx-auto">
                         These pieces are limited by design. Once they're gone, they enter the archive forever.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                         <Link
                             href="/shop"
-                            className="inline-flex items-center gap-3 px-12 py-5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300"
+                            className="inline-flex items-center gap-3 px-12 py-5 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300"
                         >
                             Shop Collection
                             <ArrowRight className="w-5 h-5" />
@@ -182,7 +171,7 @@ export default function LookbookPage() {
 
                         <Link
                             href="/drop-01"
-                            className="inline-flex items-center gap-3 px-12 py-5 border-2 border-white/20 text-white font-bold text-sm tracking-widest uppercase hover:border-white hover:bg-white/5 transition-all duration-300"
+                            className="inline-flex items-center gap-3 px-12 py-5 border border-border text-foreground font-bold text-sm tracking-widest uppercase hover:border-foreground hover:bg-card transition-all duration-300"
                         >
                             Explore Drop 01
                             <ArrowRight className="w-5 h-5" />

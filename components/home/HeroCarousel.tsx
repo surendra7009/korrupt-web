@@ -80,14 +80,14 @@ export function HeroCarousel() {
     };
 
     return (
-        <section className="relative h-screen w-full bg-black overflow-hidden">
+        <section className="relative h-screen w-full bg-background overflow-hidden">
             {/* Slides */}
             {HERO_SLIDES.map((slide, index) => (
                 <div
                     key={slide.id}
                     className={`absolute inset-0 transition-all duration-1000 ease-out ${index === currentSlide
-                            ? "opacity-100 scale-100 z-10"
-                            : "opacity-0 scale-105 z-0"
+                        ? "opacity-100 scale-100 z-10"
+                        : "opacity-0 scale-105 z-0"
                         }`}
                 >
                     {/* Background Image with Ken Burns Effect */}
@@ -99,9 +99,9 @@ export function HeroCarousel() {
                         }}
                     />
 
-                    {/* Premium Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                    {/* Light/Dark Mode Adaptive Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-background/50 to-transparent" />
 
                     {/* Content */}
                     <div className="relative h-full container mx-auto px-6 flex items-center">
@@ -111,8 +111,8 @@ export function HeroCarousel() {
                                 className={`flex items-center gap-4 transition-all duration-700 delay-200 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                                     }`}
                             >
-                                <div className="w-12 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                <span className="text-xs font-mono text-zinc-600 tracking-[0.3em] uppercase">
+                                <div className="w-12 h-px bg-gradient-to-r from-brand to-transparent" />
+                                <span className="text-xs font-mono text-muted-foreground tracking-[0.3em] uppercase">
                                     {String(index + 1).padStart(2, "0")} / {String(HERO_SLIDES.length).padStart(2, "0")}
                                 </span>
                             </div>
@@ -123,10 +123,10 @@ export function HeroCarousel() {
                                     className={`text-6xl md:text-8xl lg:text-9xl font-heading font-black uppercase tracking-tighter leading-none transition-all duration-700 delay-300 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
                                         }`}
                                 >
-                                    <span className="text-white">{slide.title}</span>
+                                    <span className="text-foreground">{slide.title}</span>
                                 </h1>
                                 <h2
-                                    className={`text-5xl md:text-7xl lg:text-8xl font-heading font-black uppercase tracking-tighter leading-none bg-gradient-to-r from-red-500 via-white to-white bg-clip-text text-transparent transition-all duration-700 delay-500 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+                                    className={`text-5xl md:text-7xl lg:text-8xl font-heading font-black uppercase tracking-tighter leading-none text-brand transition-all duration-700 delay-500 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
                                         }`}
                                 >
                                     {slide.subtitle}
@@ -135,7 +135,7 @@ export function HeroCarousel() {
 
                             {/* Description */}
                             <p
-                                className={`text-lg md:text-xl text-zinc-400 max-w-xl leading-relaxed transition-all duration-700 delay-700 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                                className={`text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed transition-all duration-700 delay-700 ${index === currentSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                                     }`}
                             >
                                 {slide.description}
@@ -148,10 +148,10 @@ export function HeroCarousel() {
                             >
                                 <Link
                                     href={slide.ctaLink}
-                                    className="group inline-flex items-center gap-4 px-10 py-5 bg-white text-black font-bold text-sm tracking-[0.2em] uppercase relative overflow-hidden"
+                                    className="group inline-flex items-center gap-4 px-10 py-5 bg-foreground text-background font-bold text-sm tracking-[0.2em] uppercase relative overflow-hidden"
                                 >
                                     <span className="relative z-10">{slide.cta}</span>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-black transform translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
+                                    <div className="absolute inset-0 bg-brand transform translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                                     <span className="relative z-10 transform group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
@@ -168,17 +168,17 @@ export function HeroCarousel() {
                         <button
                             key={index}
                             onClick={() => goToSlide(index)}
-                            className="group relative h-1 w-16 bg-white/20 overflow-hidden"
+                            className="group relative h-1 w-16 bg-foreground/20 overflow-hidden"
                             aria-label={`Go to slide ${index + 1}`}
                         >
                             <div
-                                className={`absolute inset-0 bg-gradient-to-r from-red-500 to-white origin-left transition-transform duration-300 ${index === currentSlide ? "scale-x-100" : "scale-x-0"
+                                className={`absolute inset-0 bg-gradient-to-r from-brand to-foreground origin-left transition-transform duration-300 ${index === currentSlide ? "scale-x-100" : "scale-x-0"
                                     }`}
                                 style={{
                                     animation: index === currentSlide ? "progress 5s linear" : "none"
                                 }}
                             />
-                            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-30 transition-opacity" />
+                            <div className="absolute inset-0 bg-foreground opacity-0 group-hover:opacity-30 transition-opacity" />
                         </button>
                     ))}
                 </div>
@@ -187,14 +187,14 @@ export function HeroCarousel() {
             {/* Arrow Navigation */}
             <button
                 onClick={prevSlide}
-                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-4 border border-white/20 bg-black/40 backdrop-blur-sm hover:bg-white hover:text-black transition-all group"
+                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-4 border border-border bg-background/40 backdrop-blur-sm hover:bg-foreground hover:text-background transition-all group text-foreground"
                 aria-label="Previous slide"
             >
                 <ChevronLeft className="w-6 h-6" />
             </button>
             <button
                 onClick={nextSlide}
-                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-4 border border-white/20 bg-black/40 backdrop-blur-sm hover:bg-white hover:text-black transition-all group"
+                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-4 border border-border bg-background/40 backdrop-blur-sm hover:bg-foreground hover:text-background transition-all group text-foreground"
                 aria-label="Next slide"
             >
                 <ChevronRight className="w-6 h-6" />
@@ -203,8 +203,8 @@ export function HeroCarousel() {
             {/* Scroll Indicator */}
             <div className="absolute bottom-12 right-12 z-20 animate-bounce">
                 <div className="flex flex-col items-center gap-2">
-                    <p className="text-xs text-zinc-600 uppercase tracking-wider rotate-90 origin-center mb-8">Scroll</p>
-                    <div className="w-px h-16 bg-gradient-to-b from-white/50 to-transparent" />
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider rotate-90 origin-center mb-8">Scroll</p>
+                    <div className="w-px h-16 bg-gradient-to-b from-foreground/50 to-transparent" />
                 </div>
             </div>
 

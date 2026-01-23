@@ -91,59 +91,48 @@ function ProductCard({ product }: { product: any }) {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            {/* Glow effect on hover */}
-            <div className={`absolute -inset-4 bg-gradient-to-r from-red-500/20 to-white/20 rounded blur-2xl transition-opacity duration-700 ${isHovered ? "opacity-100" : "opacity-0"
-                }`} />
-
             <div className="relative space-y-4">
-                <div className="relative aspect-[3/4] overflow-hidden bg-zinc-950 border border-white/10 group-hover:border-white/30 transition-all duration-500">
+                <div className="relative aspect-[3/4] overflow-hidden bg-card border border-border group-hover:border-foreground/30 transition-all duration-500 shadow-sm group-hover:shadow-xl">
                     <Image
                         src={product.image}
                         alt={product.name}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={`object-cover transition-all duration-700 grayscale ${isHovered ? "scale-110 grayscale-0 brightness-110" : "scale-100"
-                            }`}
+                        className={`object-cover transition-all duration-700 ${isHovered ? "scale-110" : "scale-100"}`}
                     />
 
                     {/* Gradient overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent transition-opacity duration-500 ${isHovered ? "opacity-80" : "opacity-100"
-                        }`} />
+                    <div className={`absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent transition-opacity duration-500 ${isHovered ? "opacity-90" : "opacity-60"}`} />
 
                     {/* Badge */}
                     {product.badge && (
                         <div className="absolute top-4 left-4">
-                            <div className="relative">
-                                <div className="absolute inset-0 bg-red-600 blur-md animate-pulse" />
-                                <span className="relative px-3 py-1.5 bg-red-600 text-white text-xs font-bold tracking-wider uppercase shadow-2xl border border-red-400/50">
-                                    {product.badge}
-                                </span>
-                            </div>
+                            <span className="px-3 py-1.5 bg-foreground text-background text-xs font-bold tracking-wider uppercase">
+                                {product.badge}
+                            </span>
                         </div>
                     )}
 
                     {/* Rating */}
                     <div className="absolute top-4 right-4">
-                        <div className="px-2 py-1 bg-black/80 backdrop-blur-sm border border-white/20 flex items-center gap-1">
-                            <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                            <span className="text-xs font-mono text-white">{product.rating}</span>
+                        <div className="px-2 py-1 bg-background/90 backdrop-blur-sm border border-border flex items-center gap-1">
+                            <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                            <span className="text-xs font-mono text-foreground">{product.rating}</span>
                         </div>
                     </div>
 
                     {/* Stock counter */}
-                    <div className={`absolute bottom-4 left-4 transition-all duration-500 ${isHovered ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                        }`}>
-                        <div className="px-3 py-1.5 bg-black/90 backdrop-blur-sm border border-white/20">
-                            <p className={`text-xs font-mono font-bold ${product.stock < 10 ? "text-red-400" : "text-white"}`}>
+                    <div className={`absolute bottom-4 left-4 transition-all duration-500 ${isHovered ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+                        <div className="px-3 py-1.5 bg-background/90 backdrop-blur-sm border border-border">
+                            <p className={`text-xs font-mono font-bold ${product.stock < 10 ? "text-brand" : "text-foreground"}`}>
                                 {product.stock} in stock
                             </p>
                         </div>
                     </div>
 
                     {/* Quick view */}
-                    <div className={`absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ${isHovered ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-                        }`}>
-                        <button className="w-full py-3 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300 flex items-center justify-center gap-2 border border-white/20">
+                    <div className={`absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ${isHovered ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"}`}>
+                        <button className="w-full py-3 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300 flex items-center justify-center gap-2">
                             View Product
                             <ArrowRight className="w-4 h-4" />
                         </button>
@@ -153,19 +142,19 @@ function ProductCard({ product }: { product: any }) {
                 {/* Product info */}
                 <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                        <div className="w-6 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                        <p className="text-xs text-red-500 font-bold tracking-wider uppercase">
+                        <div className="w-6 h-px bg-gradient-to-r from-brand to-transparent" />
+                        <p className="text-xs text-brand font-bold tracking-wider uppercase">
                             {product.drop}
                         </p>
                     </div>
-                    <h3 className="text-lg font-heading font-bold text-white uppercase tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-red-500 group-hover:to-white transition-all duration-300">
+                    <h3 className="text-lg font-heading font-bold text-foreground uppercase tracking-tight group-hover:text-brand transition-colors duration-300">
                         {product.name}
                     </h3>
                     <div className="flex items-baseline gap-3">
-                        <p className="text-2xl font-mono text-white font-bold">
+                        <p className="text-2xl font-mono text-foreground font-bold">
                             ₹{product.price.toLocaleString()}
                         </p>
-                        <span className="text-xs text-zinc-600 uppercase tracking-wider">incl. taxes</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">incl. taxes</span>
                     </div>
                 </div>
             </div>
@@ -193,48 +182,40 @@ export default function ShopPage() {
     }
 
     return (
-        <main className="min-h-screen bg-black pt-24 pb-16 relative overflow-hidden">
-            {/* Background effects */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute inset-0" style={{
-                    backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)`
-                }} />
-            </div>
-            <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[128px] animate-pulse" />
-
+        <main className="min-h-screen bg-background pt-24 pb-16 relative overflow-hidden">
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-16">
                     <div className="flex items-center justify-center gap-3 mb-6">
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                        <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                        <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                             Full Collection
                         </p>
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white uppercase tracking-tighter text-center mb-6 bg-gradient-to-r from-white via-zinc-300 to-white bg-clip-text">
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-foreground uppercase tracking-tighter text-center mb-6">
                         Shop All
                     </h1>
-                    <p className="text-center text-zinc-500">
+                    <p className="text-center text-muted-foreground">
                         {filteredProducts.length} {filteredProducts.length === 1 ? 'piece' : 'pieces'} available
                     </p>
                 </div>
 
                 {/* Controls */}
-                <div className="flex items-center justify-between mb-12 pb-6 border-b border-white/10">
+                <div className="flex items-center justify-between mb-12 pb-6 border-b border-border">
                     <button
                         onClick={() => setFilterOpen(!filterOpen)}
-                        className="flex items-center gap-2 px-6 py-3 border-2 border-white/20 text-white text-sm font-bold tracking-wider uppercase hover:border-white hover:bg-white hover:text-black transition-all duration-300"
+                        className="flex items-center gap-2 px-6 py-3 border border-border text-foreground text-sm font-bold tracking-wider uppercase hover:border-foreground hover:bg-foreground hover:text-background transition-all duration-300"
                     >
                         <SlidersHorizontal className="w-4 h-4" />
                         Filters
-                        {selectedCategory && <span className="ml-2 px-2 py-0.5 bg-red-600 text-xs">1</span>}
+                        {selectedCategory && <span className="ml-2 px-2 py-0.5 bg-brand text-background text-xs">1</span>}
                     </button>
 
                     <select
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value)}
-                        className="px-6 py-3 bg-zinc-950 border-2 border-white/20 text-white text-sm font-bold tracking-wider uppercase focus:outline-none focus:border-white transition-all"
+                        className="px-6 py-3 bg-card border border-border text-foreground text-sm font-bold tracking-wider uppercase focus:outline-none focus:border-foreground transition-all"
                     >
                         <option value="newest">Newest First</option>
                         <option value="price-high">Price: High → Low</option>
@@ -245,10 +226,10 @@ export default function ShopPage() {
                 <div className="flex gap-12">
                     {/* Filter Sidebar */}
                     <aside className={`${filterOpen ? 'block' : 'hidden'} md:block w-64 flex-shrink-0`}>
-                        <div className="sticky top-24 space-y-8 border border-white/10 p-6 bg-zinc-950">
+                        <div className="sticky top-24 space-y-8 border border-border p-6 bg-card">
                             <div>
-                                <h3 className="text-xs font-bold tracking-[0.2em] text-white uppercase mb-6 flex items-center gap-2">
-                                    <div className="w-4 h-px bg-red-500" />
+                                <h3 className="text-xs font-bold tracking-[0.2em] text-foreground uppercase mb-6 flex items-center gap-2">
+                                    <div className="w-4 h-px bg-brand" />
                                     Category
                                 </h3>
                                 <div className="space-y-2">
@@ -257,8 +238,8 @@ export default function ShopPage() {
                                             key={cat}
                                             onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
                                             className={`block w-full text-left px-4 py-3 text-sm tracking-wider transition-all duration-300 ${selectedCategory === cat
-                                                    ? "bg-white text-black font-bold"
-                                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                                ? "bg-foreground text-background font-bold"
+                                                : "text-muted-foreground hover:text-foreground hover:bg-card"
                                                 }`}
                                         >
                                             {cat}
@@ -270,7 +251,7 @@ export default function ShopPage() {
                             {selectedCategory && (
                                 <button
                                     onClick={() => setSelectedCategory(null)}
-                                    className="flex items-center gap-2 text-sm text-zinc-500 hover:text-red-500 transition-colors w-full justify-center py-2 border border-white/10 hover:border-red-500/50"
+                                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-brand transition-colors w-full justify-center py-2 border border-border hover:border-brand/50"
                                 >
                                     <X className="w-4 h-4" />
                                     Clear Filters
@@ -288,11 +269,11 @@ export default function ShopPage() {
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-20 border border-white/5 bg-zinc-950">
-                                <p className="text-zinc-500 text-lg">No products match your filters</p>
+                            <div className="text-center py-20 border border-border bg-card">
+                                <p className="text-muted-foreground text-lg">No products match your filters</p>
                                 <button
                                     onClick={() => setSelectedCategory(null)}
-                                    className="mt-6 px-8 py-3 border border-white/20 text-white text-sm font-bold tracking-wider uppercase hover:bg-white hover:text-black transition-all"
+                                    className="mt-6 px-8 py-3 border border-border text-foreground text-sm font-bold tracking-wider uppercase hover:bg-foreground hover:text-background transition-all"
                                 >
                                     Clear All Filters
                                 </button>

@@ -18,26 +18,26 @@ export function Footer() {
     };
 
     return (
-        <footer className="bg-black border-t-2 border-white/10 relative overflow-hidden">
+        <footer className="bg-card border-t border-border relative overflow-hidden">
             {/* Background effect */}
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-red-500/5 rounded-full blur-[128px]" />
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand/5 rounded-full blur-[128px]" />
 
             <div className="container mx-auto px-6 relative z-10">
                 {/* Newsletter Section */}
-                <div className="py-16 border-b border-white/10">
+                <div className="py-16 border-b border-border">
                     <div className="max-w-4xl mx-auto text-center">
                         <div className="flex items-center justify-center gap-3 mb-6">
-                            <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                            <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                            <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                            <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                                 Stay Connected
                             </p>
-                            <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                            <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                         </div>
 
-                        <h3 className="text-3xl md:text-4xl font-heading font-black text-white uppercase tracking-tighter mb-4">
+                        <h3 className="text-3xl md:text-4xl font-heading font-black text-foreground uppercase tracking-tighter mb-4">
                             Join The Movement
                         </h3>
-                        <p className="text-zinc-500 mb-8 max-w-md mx-auto">
+                        <p className="text-muted-foreground mb-8 max-w-md mx-auto">
                             Get early access to drops, exclusive offers, and updates from the outliers.
                         </p>
 
@@ -48,11 +48,11 @@ export function Footer() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="your@email.com"
                                 required
-                                className="flex-1 px-6 py-4 bg-zinc-950 border-2 border-white/20 text-white font-mono focus:border-white focus:outline-none transition-all"
+                                className="flex-1 px-6 py-4 bg-background border border-border text-foreground font-mono focus:border-foreground focus:outline-none transition-all"
                             />
                             <button
                                 type="submit"
-                                className="px-8 py-4 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300 flex items-center justify-center gap-2"
+                                className="px-8 py-4 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand hover:text-background transition-all duration-300 flex items-center justify-center gap-2"
                             >
                                 {subscribed ? "Subscribed!" : "Subscribe"}
                                 <ArrowRight className="w-4 h-4" />
@@ -67,15 +67,15 @@ export function Footer() {
                     <div>
                         <Link href="/" className="group inline-block mb-6">
                             <div className="text-3xl font-heading font-black tracking-tighter">
-                                <span className="bg-gradient-to-r from-white via-red-500 to-white bg-clip-text text-transparent group-hover:from-red-500 group-hover:via-white group-hover:to-red-500 transition-all duration-500">
+                                <span className="text-foreground group-hover:text-brand transition-colors duration-300">
                                     KORRUPT
                                 </span>
                             </div>
-                            <div className="text-[9px] font-bold tracking-[0.3em] text-zinc-600 uppercase mt-1">
+                            <div className="text-[9px] font-bold tracking-[0.3em] text-muted-foreground uppercase mt-1">
                                 Built to Disrupt
                             </div>
                         </Link>
-                        <p className="text-sm text-zinc-500 leading-relaxed mb-6">
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                             Luxury streetwear engineered for those who refuse to conform. Limited pieces, unlimited impact.
                         </p>
 
@@ -92,9 +92,9 @@ export function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={social.label}
-                                    className="group w-10 h-10 flex items-center justify-center border-2 border-white/10 hover:border-red-500 hover:bg-red-500/10 transition-all"
+                                    className="group w-10 h-10 flex items-center justify-center border border-border hover:border-brand hover:bg-brand/10 transition-all"
                                 >
-                                    <social.icon className="w-4 h-4 text-white group-hover:text-red-500 transition-colors" />
+                                    <social.icon className="w-4 h-4 text-foreground group-hover:text-brand transition-colors" />
                                 </a>
                             ))}
                         </div>
@@ -102,8 +102,8 @@ export function Footer() {
 
                     {/* Shop */}
                     <div>
-                        <h4 className="text-xs font-bold tracking-[0.3em] text-white uppercase mb-6 flex items-center gap-2">
-                            <div className="w-4 h-px bg-red-500" />
+                        <h4 className="text-xs font-bold tracking-[0.3em] text-foreground uppercase mb-6 flex items-center gap-2">
+                            <div className="w-4 h-px bg-brand" />
                             Shop
                         </h4>
                         <ul className="space-y-4">
@@ -117,7 +117,7 @@ export function Footer() {
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className={`group flex items-center gap-2 text-sm transition-colors ${link.highlight ? "text-red-500 hover:text-red-400" : "text-zinc-500 hover:text-white"
+                                        className={`group flex items-center gap-2 text-sm transition-colors ${link.highlight ? "text-brand hover:text-brand/80" : "text-muted-foreground hover:text-foreground"
                                             }`}
                                     >
                                         <span className="w-0 h-px bg-current transition-all group-hover:w-3" />
@@ -130,8 +130,8 @@ export function Footer() {
 
                     {/* Support */}
                     <div>
-                        <h4 className="text-xs font-bold tracking-[0.3em] text-white uppercase mb-6 flex items-center gap-2">
-                            <div className="w-4 h-px bg-red-500" />
+                        <h4 className="text-xs font-bold tracking-[0.3em] text-foreground uppercase mb-6 flex items-center gap-2">
+                            <div className="w-4 h-px bg-brand" />
                             Support
                         </h4>
                         <ul className="space-y-4">
@@ -145,7 +145,7 @@ export function Footer() {
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className="group flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors"
+                                        className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                                     >
                                         <span className="w-0 h-px bg-current transition-all group-hover:w-3" />
                                         {link.label}
@@ -157,8 +157,8 @@ export function Footer() {
 
                     {/* Company */}
                     <div>
-                        <h4 className="text-xs font-bold tracking-[0.3em] text-white uppercase mb-6 flex items-center gap-2">
-                            <div className="w-4 h-px bg-red-500" />
+                        <h4 className="text-xs font-bold tracking-[0.3em] text-foreground uppercase mb-6 flex items-center gap-2">
+                            <div className="w-4 h-px bg-brand" />
                             Company
                         </h4>
                         <ul className="space-y-4">
@@ -171,7 +171,7 @@ export function Footer() {
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className="group flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors"
+                                        className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                                     >
                                         <span className="w-0 h-px bg-current transition-all group-hover:w-3" />
                                         {link.label}
@@ -181,9 +181,9 @@ export function Footer() {
                         </ul>
 
                         {/* Contact */}
-                        <div className="mt-8 pt-8 border-t border-white/10">
-                            <p className="text-xs text-zinc-600 uppercase tracking-wider mb-2">Contact</p>
-                            <a href="mailto:support@korrupt.com" className="text-sm text-white hover:text-red-500 transition-colors font-mono">
+                        <div className="mt-8 pt-8 border-t border-border">
+                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Contact</p>
+                            <a href="mailto:support@korrupt.com" className="text-sm text-foreground hover:text-brand transition-colors font-mono">
                                 support@korrupt.com
                             </a>
                         </div>
@@ -191,9 +191,9 @@ export function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="py-8 border-t-2 border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="py-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
                     {/* Copyright */}
-                    <p className="text-xs text-zinc-600 font-mono">
+                    <p className="text-xs text-muted-foreground font-mono">
                         © {new Date().getFullYear()} KORRUPT. All rights reserved.
                     </p>
 
@@ -207,7 +207,7 @@ export function Footer() {
                             <Link
                                 key={link.label}
                                 href={link.href}
-                                className="text-xs text-zinc-600 hover:text-white transition-colors"
+                                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
                             >
                                 {link.label}
                             </Link>
@@ -217,7 +217,7 @@ export function Footer() {
                     {/* Payment Methods */}
                     <div className="flex items-center gap-3">
                         {["VISA", "MC", "UPI", "COD"].map((method) => (
-                            <span key={method} className="px-2 py-1 text-[10px] font-mono text-zinc-600 border border-white/10">
+                            <span key={method} className="px-2 py-1 text-[10px] font-mono text-muted-foreground border border-border">
                                 {method}
                             </span>
                         ))}

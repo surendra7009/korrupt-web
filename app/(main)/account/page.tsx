@@ -46,7 +46,6 @@ const MOCK_ORDERS = [
 
 export default function AccountPage() {
     const [activeTab, setActiveTab] = useState<Tab>("orders");
-    const [hoveredOrder, setHoveredOrder] = useState<string | null>(null);
     const { wishlist, removeFromWishlist } = useStore();
 
     const tabs = [
@@ -56,42 +55,34 @@ export default function AccountPage() {
     ];
 
     return (
-        <main className="min-h-screen bg-black pt-24 pb-16 relative overflow-hidden">
-            {/* Background effects */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute inset-0" style={{
-                    backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)`
-                }} />
-            </div>
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[128px] animate-pulse" />
-
+        <main className="min-h-screen bg-background pt-24 pb-16 relative overflow-hidden">
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-16">
                     <div className="flex items-center justify-center gap-3 mb-6">
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                        <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                        <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                             Personal Dashboard
                         </p>
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white uppercase tracking-tighter text-center mb-4 bg-gradient-to-r from-white via-zinc-300 to-white bg-clip-text">
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-foreground uppercase tracking-tighter text-center mb-4">
                         My Account
                     </h1>
-                    <p className="text-center text-zinc-500">Manage your orders, wishlist, and profile settings</p>
+                    <p className="text-center text-muted-foreground">Manage your orders, wishlist, and profile settings</p>
                 </div>
 
                 <div className="grid lg:grid-cols-4 gap-12">
                     {/* Sidebar */}
                     <aside className="lg:col-span-1">
-                        <nav className="sticky top-24 space-y-3 border-2 border-white/10 p-6 bg-zinc-950">
+                        <nav className="sticky top-24 space-y-3 border border-border p-6 bg-card">
                             {tabs.map((tab) => (
                                 <button
                                     key={tab.id}
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`w-full flex items-center gap-4 px-5 py-4 text-left transition-all duration-300 ${activeTab === tab.id
-                                            ? "bg-white text-black font-bold shadow-lg shadow-white/20"
-                                            : "text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/20"
+                                        ? "bg-foreground text-background font-bold shadow-lg"
+                                        : "text-muted-foreground hover:text-foreground hover:bg-card border border-transparent hover:border-border"
                                         }`}
                                 >
                                     <tab.icon className="w-5 h-5" strokeWidth={activeTab === tab.id ? 2.5 : 1.5} />
@@ -99,8 +90,8 @@ export default function AccountPage() {
                                 </button>
                             ))}
 
-                            <div className="border-t-2 border-white/10 pt-6 mt-6">
-                                <button className="w-full flex items-center gap-4 px-5 py-4 text-left text-zinc-600 hover:text-red-500 hover:bg-red-600/10 border border-transparent hover:border-red-600/50 transition-all">
+                            <div className="border-t border-border pt-6 mt-6">
+                                <button className="w-full flex items-center gap-4 px-5 py-4 text-left text-muted-foreground hover:text-brand hover:bg-brand/10 border border-transparent hover:border-brand/50 transition-all">
                                     <LogOut className="w-5 h-5" />
                                     <span className="text-sm tracking-wider uppercase">Logout</span>
                                 </button>
@@ -114,22 +105,19 @@ export default function AccountPage() {
                         {activeTab === "orders" && (
                             <div className="space-y-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                    <h2 className="text-3xl font-heading font-black text-white uppercase tracking-tighter">
+                                    <div className="w-8 h-px bg-gradient-to-r from-brand to-transparent" />
+                                    <h2 className="text-3xl font-heading font-black text-foreground uppercase tracking-tighter">
                                         Order History
                                     </h2>
                                 </div>
 
                                 {MOCK_ORDERS.length === 0 ? (
-                                    <div className="text-center py-20 border-2 border-white/10 bg-zinc-950">
-                                        <div className="relative inline-block mb-6">
-                                            <div className="absolute inset-0 bg-zinc-700 blur-xl opacity-50" />
-                                            <Package className="w-16 h-16 text-zinc-800 relative z-10" />
-                                        </div>
-                                        <p className="text-zinc-500 text-lg mb-8">No orders yet</p>
+                                    <div className="text-center py-20 border border-border bg-card">
+                                        <Package className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
+                                        <p className="text-muted-foreground text-lg mb-8">No orders yet</p>
                                         <Link
                                             href="/shop"
-                                            className="inline-flex items-center gap-3 px-10 py-4 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300"
+                                            className="inline-flex items-center gap-3 px-10 py-4 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300"
                                         >
                                             Start Shopping
                                             <ArrowRight className="w-5 h-5" />
@@ -140,33 +128,22 @@ export default function AccountPage() {
                                         {MOCK_ORDERS.map((order) => (
                                             <div
                                                 key={order.id}
-                                                className="relative border-2 border-white/10 bg-gradient-to-br from-zinc-950 to-black p-8 hover:border-white/30 transition-all duration-300 group"
-                                                onMouseEnter={() => setHoveredOrder(order.id)}
-                                                onMouseLeave={() => setHoveredOrder(null)}
+                                                className="relative border border-border bg-card p-8 hover:border-foreground/30 transition-all duration-300 group"
                                             >
-                                                {/* Glow effect */}
-                                                <div className={`absolute -inset-2 bg-gradient-to-r from-red-500/10 to-white/10 rounded blur-2xl transition-opacity duration-700 ${hoveredOrder === order.id ? "opacity-100" : "opacity-0"
-                                                    }`} />
-
                                                 {/* Order Header */}
-                                                <div className="relative flex items-center justify-between pb-6 mb-6 border-b-2 border-white/10">
+                                                <div className="relative flex items-center justify-between pb-6 mb-6 border-b border-border">
                                                     <div>
-                                                        <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Order ID</p>
-                                                        <p className="text-2xl font-mono text-white font-black">{order.id}</p>
+                                                        <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Order ID</p>
+                                                        <p className="text-2xl font-mono text-foreground font-black">{order.id}</p>
                                                     </div>
                                                     <div className="text-right">
-                                                        <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Status</p>
-                                                        <div className="relative inline-block">
-                                                            {order.status === "Delivered" && (
-                                                                <div className="absolute inset-0 bg-green-500 blur-md animate-pulse" />
-                                                            )}
-                                                            <span className={`relative px-4 py-2 text-sm font-bold uppercase tracking-wider ${order.status === "Delivered"
-                                                                    ? "bg-green-600 text-white border border-green-400/50"
-                                                                    : "bg-yellow-600 text-white border border-yellow-400/50"
-                                                                }`}>
-                                                                {order.status}
-                                                            </span>
-                                                        </div>
+                                                        <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Status</p>
+                                                        <span className={`px-4 py-2 text-sm font-bold uppercase tracking-wider ${order.status === "Delivered"
+                                                            ? "bg-green-600 text-white"
+                                                            : "bg-yellow-600 text-white"
+                                                            }`}>
+                                                            {order.status}
+                                                        </span>
                                                     </div>
                                                 </div>
 
@@ -174,27 +151,27 @@ export default function AccountPage() {
                                                 <div className="relative space-y-6 mb-6">
                                                     {order.items.map((item) => (
                                                         <div key={item.id} className="flex gap-6">
-                                                            <div className="relative w-24 h-32 flex-shrink-0 bg-black overflow-hidden border-2 border-white/10">
+                                                            <div className="relative w-24 h-32 flex-shrink-0 bg-background overflow-hidden border border-border">
                                                                 <Image
                                                                     src={item.image}
                                                                     alt={item.name}
                                                                     fill
                                                                     sizes="96px"
-                                                                    className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                                                    className="object-cover"
                                                                 />
                                                             </div>
                                                             <div className="flex-1">
-                                                                <h3 className="text-lg font-heading font-bold text-white uppercase tracking-tight mb-2">
+                                                                <h3 className="text-lg font-heading font-bold text-foreground uppercase tracking-tight mb-2">
                                                                     {item.name}
                                                                 </h3>
                                                                 <div className="flex items-center gap-3 mb-3">
-                                                                    <span className="text-xs text-zinc-600 uppercase">Size:</span>
-                                                                    <span className="text-sm font-mono text-white px-2 py-1 bg-black border border-white/20">{item.size}</span>
-                                                                    <span className="text-xs text-zinc-600">|</span>
-                                                                    <span className="text-xs text-zinc-600 uppercase">Qty:</span>
-                                                                    <span className="text-sm font-mono text-white">{item.quantity}</span>
+                                                                    <span className="text-xs text-muted-foreground uppercase">Size:</span>
+                                                                    <span className="text-sm font-mono text-foreground px-2 py-1 bg-background border border-border">{item.size}</span>
+                                                                    <span className="text-xs text-muted-foreground">|</span>
+                                                                    <span className="text-xs text-muted-foreground uppercase">Qty:</span>
+                                                                    <span className="text-sm font-mono text-foreground">{item.quantity}</span>
                                                                 </div>
-                                                                <p className="text-2xl font-mono text-white font-bold">
+                                                                <p className="text-2xl font-mono text-foreground font-bold">
                                                                     ₹{(item.price * item.quantity).toLocaleString()}
                                                                 </p>
                                                             </div>
@@ -203,17 +180,17 @@ export default function AccountPage() {
                                                 </div>
 
                                                 {/* Order Footer */}
-                                                <div className="relative flex items-center justify-between pt-6 border-t-2 border-white/10">
-                                                    <div className="text-sm text-zinc-500">
-                                                        Ordered on <span className="text-white font-mono">{new Date(order.date).toLocaleDateString("en-IN", {
+                                                <div className="relative flex items-center justify-between pt-6 border-t border-border">
+                                                    <div className="text-sm text-muted-foreground">
+                                                        Ordered on <span className="text-foreground font-mono">{new Date(order.date).toLocaleDateString("en-IN", {
                                                             day: "numeric",
                                                             month: "long",
                                                             year: "numeric"
                                                         })}</span>
                                                     </div>
                                                     <div className="text-right">
-                                                        <p className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Total Amount</p>
-                                                        <p className="text-3xl font-mono text-white font-black">₹{order.total.toLocaleString()}</p>
+                                                        <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Total Amount</p>
+                                                        <p className="text-3xl font-mono text-foreground font-black">₹{order.total.toLocaleString()}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -227,22 +204,19 @@ export default function AccountPage() {
                         {activeTab === "wishlist" && (
                             <div className="space-y-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                    <h2 className="text-3xl font-heading font-black text-white uppercase tracking-tighter">
+                                    <div className="w-8 h-px bg-gradient-to-r from-brand to-transparent" />
+                                    <h2 className="text-3xl font-heading font-black text-foreground uppercase tracking-tighter">
                                         My Wishlist
                                     </h2>
                                 </div>
 
                                 {wishlist.length === 0 ? (
-                                    <div className="text-center py-20 border-2 border-white/10 bg-zinc-950">
-                                        <div className="relative inline-block mb-6">
-                                            <div className="absolute inset-0 bg-red-500 blur-xl opacity-30" />
-                                            <Heart className="w-16 h-16 text-red-900 relative z-10" />
-                                        </div>
-                                        <p className="text-zinc-500 text-lg mb-8">No items in wishlist yet</p>
+                                    <div className="text-center py-20 border border-border bg-card">
+                                        <Heart className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
+                                        <p className="text-muted-foreground text-lg mb-8">No items in wishlist yet</p>
                                         <Link
                                             href="/shop"
-                                            className="inline-flex items-center gap-3 px-10 py-4 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300"
+                                            className="inline-flex items-center gap-3 px-10 py-4 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300"
                                         >
                                             Browse Products
                                             <ArrowRight className="w-5 h-5" />
@@ -252,31 +226,28 @@ export default function AccountPage() {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                                         {wishlist.map((item) => (
                                             <div key={item.id} className="group relative space-y-4">
-                                                {/* Glow effect */}
-                                                <div className="absolute -inset-4 bg-gradient-to-r from-red-500/20 to-white/20 rounded blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                                                <div className="relative aspect-[3/4] overflow-hidden bg-zinc-950 border-2 border-white/10 group-hover:border-white/30 transition-all">
+                                                <div className="relative aspect-[3/4] overflow-hidden bg-card border border-border group-hover:border-foreground/30 transition-all">
                                                     <Link href={`/product/${item.id}`}>
                                                         <Image
                                                             src={item.image}
                                                             alt={item.name}
                                                             fill
                                                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                            className="object-cover transition-all duration-700 grayscale group-hover:scale-110 group-hover:grayscale-0"
+                                                            className="object-cover transition-all duration-700 group-hover:scale-110"
                                                         />
                                                     </Link>
 
                                                     {/* Action buttons */}
-                                                    <div className="absolute inset-x-0 bottom-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-gradient-to-t from-black via-black/90 to-transparent space-y-3">
+                                                    <div className="absolute inset-x-0 bottom-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-gradient-to-t from-background via-background/90 to-transparent space-y-3">
                                                         <Link
                                                             href={`/product/${item.id}`}
-                                                            className="block w-full py-3 bg-white text-black text-center text-sm font-bold tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300"
+                                                            className="block w-full py-3 bg-foreground text-background text-center text-sm font-bold tracking-widest uppercase hover:bg-brand transition-all duration-300"
                                                         >
                                                             View Product
                                                         </Link>
                                                         <button
                                                             onClick={() => removeFromWishlist(item.id)}
-                                                            className="block w-full py-3 border-2 border-white/20 text-white text-center text-sm font-bold tracking-widest uppercase hover:bg-red-600/20 hover:border-red-500 transition-all"
+                                                            className="block w-full py-3 border border-border text-foreground text-center text-sm font-bold tracking-widest uppercase hover:bg-brand/10 hover:border-brand transition-all"
                                                         >
                                                             Remove
                                                         </button>
@@ -285,11 +256,11 @@ export default function AccountPage() {
 
                                                 <div className="relative space-y-2">
                                                     <Link href={`/product/${item.id}`}>
-                                                        <h3 className="text-lg font-heading font-bold text-white uppercase tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-red-500 group-hover:to-white transition-all">
+                                                        <h3 className="text-lg font-heading font-bold text-foreground uppercase tracking-tight group-hover:text-brand transition-all">
                                                             {item.name}
                                                         </h3>
                                                     </Link>
-                                                    <p className="text-2xl font-mono text-white font-bold">₹{item.price.toLocaleString()}</p>
+                                                    <p className="text-2xl font-mono text-foreground font-bold">₹{item.price.toLocaleString()}</p>
                                                 </div>
                                             </div>
                                         ))}
@@ -302,72 +273,72 @@ export default function AccountPage() {
                         {activeTab === "profile" && (
                             <div className="space-y-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                    <h2 className="text-3xl font-heading font-black text-white uppercase tracking-tighter">
+                                    <div className="w-8 h-px bg-gradient-to-r from-brand to-transparent" />
+                                    <h2 className="text-3xl font-heading font-black text-foreground uppercase tracking-tighter">
                                         Profile Settings
                                     </h2>
                                 </div>
 
-                                <div className="border-2 border-white/10 bg-gradient-to-br from-zinc-950 to-black p-8 space-y-8">
+                                <div className="border border-border bg-card p-8 space-y-8">
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div>
-                                            <label className="block text-xs font-bold tracking-wider text-white uppercase mb-3 flex items-center gap-2">
-                                                <Star className="w-3 h-3 text-red-500" />
+                                            <label className="block text-xs font-bold tracking-wider text-foreground uppercase mb-3 flex items-center gap-2">
+                                                <Star className="w-3 h-3 text-brand" />
                                                 First Name
                                             </label>
                                             <input
                                                 type="text"
                                                 defaultValue="John"
-                                                className="w-full px-5 py-4 bg-black border-2 border-white/20 text-white font-mono focus:border-white focus:outline-none transition-all"
+                                                className="w-full px-5 py-4 bg-background border border-border text-foreground font-mono focus:border-foreground focus:outline-none transition-all"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold tracking-wider text-white uppercase mb-3 flex items-center gap-2">
-                                                <Star className="w-3 h-3 text-red-500" />
+                                            <label className="block text-xs font-bold tracking-wider text-foreground uppercase mb-3 flex items-center gap-2">
+                                                <Star className="w-3 h-3 text-brand" />
                                                 Last Name
                                             </label>
                                             <input
                                                 type="text"
                                                 defaultValue="Doe"
-                                                className="w-full px-5 py-4 bg-black border-2 border-white/20 text-white font-mono focus:border-white focus:outline-none transition-all"
+                                                className="w-full px-5 py-4 bg-background border border-border text-foreground font-mono focus:border-foreground focus:outline-none transition-all"
                                             />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold tracking-wider text-white uppercase mb-3 flex items-center gap-2">
-                                            <Star className="w-3 h-3 text-red-500" />
+                                        <label className="block text-xs font-bold tracking-wider text-foreground uppercase mb-3 flex items-center gap-2">
+                                            <Star className="w-3 h-3 text-brand" />
                                             Email
                                         </label>
                                         <input
                                             type="email"
                                             defaultValue="john@example.com"
-                                            className="w-full px-5 py-4 bg-black border-2 border-white/20 text-white font-mono focus:border-white focus:outline-none transition-all"
+                                            className="w-full px-5 py-4 bg-background border border-border text-foreground font-mono focus:border-foreground focus:outline-none transition-all"
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold tracking-wider text-white uppercase mb-3 flex items-center gap-2">
-                                            <Star className="w-3 h-3 text-red-500" />
+                                        <label className="block text-xs font-bold tracking-wider text-foreground uppercase mb-3 flex items-center gap-2">
+                                            <Star className="w-3 h-3 text-brand" />
                                             Phone
                                         </label>
                                         <input
                                             type="tel"
                                             defaultValue="+91 98765 43210"
-                                            className="w-full px-5 py-4 bg-black border-2 border-white/20 text-white font-mono focus:border-white focus:outline-none transition-all"
+                                            className="w-full px-5 py-4 bg-background border border-border text-foreground font-mono focus:border-foreground focus:outline-none transition-all"
                                         />
                                     </div>
 
-                                    <button className="px-12 py-5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300 flex items-center gap-3">
+                                    <button className="px-12 py-5 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300 flex items-center gap-3">
                                         Save Changes
                                         <ArrowRight className="w-5 h-5" />
                                     </button>
                                 </div>
 
                                 {/* Quick Links */}
-                                <div className="border-2 border-white/10 bg-gradient-to-br from-zinc-950 to-black p-8 space-y-6">
-                                    <h3 className="text-2xl font-heading font-black text-white uppercase tracking-tighter">
+                                <div className="border border-border bg-card p-8 space-y-6">
+                                    <h3 className="text-2xl font-heading font-black text-foreground uppercase tracking-tighter">
                                         Quick Links
                                     </h3>
 
@@ -380,12 +351,12 @@ export default function AccountPage() {
                                             <Link
                                                 key={link.href}
                                                 href={link.href}
-                                                className="flex items-center justify-between p-5 border-2 border-white/10 hover:border-white/30 bg-black hover:bg-white/5 transition-all group"
+                                                className="flex items-center justify-between p-5 border border-border hover:border-foreground/30 bg-background hover:bg-card transition-all group"
                                             >
-                                                <span className="text-sm text-zinc-400 group-hover:text-white transition-colors uppercase tracking-wider font-bold">
+                                                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-wider font-bold">
                                                     {link.label}
                                                 </span>
-                                                <ChevronRight className="w-5 h-5 text-zinc-700 group-hover:text-red-500 group-hover:translate-x-1 transition-all" />
+                                                <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-brand group-hover:translate-x-1 transition-all" />
                                             </Link>
                                         ))}
                                     </div>

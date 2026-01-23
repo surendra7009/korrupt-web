@@ -41,34 +41,28 @@ export function FeaturedProducts() {
     const [hoveredId, setHoveredId] = useState<number | null>(null);
 
     return (
-        <section className="relative py-32 bg-black overflow-hidden">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-5">
+        <section className="relative py-32 bg-background overflow-hidden">
+            {/* Subtle Background Pattern */}
+            <div className="absolute inset-0 opacity-[0.02]">
                 <div className="absolute inset-0" style={{
-                    backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)`
+                    backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, currentColor 2px, currentColor 4px)`
                 }} />
-            </div>
-
-            {/* Animated Glow Effect */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[128px] animate-pulse" />
-                <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: "2s" }} />
             </div>
 
             <div className="container mx-auto px-6 relative z-10">
                 {/* Section Header */}
                 <div className="mb-20 text-center">
                     <div className="flex items-center justify-center gap-3 mb-6">
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
-                        <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase">
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
+                        <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase">
                             Curated Selection
                         </p>
-                        <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                        <Sparkles className="w-5 h-5 text-brand animate-pulse" />
                     </div>
-                    <h2 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white uppercase tracking-tighter leading-none mb-6 bg-gradient-to-r from-white via-zinc-300 to-white bg-clip-text">
+                    <h2 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-foreground uppercase tracking-tighter leading-none mb-6">
                         Featured Drops
                     </h2>
-                    <p className="text-lg text-zinc-500 max-w-2xl mx-auto">
+                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                         Handpicked pieces engineered for those who refuse to blend in
                     </p>
                 </div>
@@ -83,57 +77,50 @@ export function FeaturedProducts() {
                             onMouseEnter={() => setHoveredId(product.id)}
                             onMouseLeave={() => setHoveredId(null)}
                         >
-                            {/* Glow Effect on Hover */}
-                            <div className={`absolute -inset-4 bg-gradient-to-r from-red-500/20 to-white/20 rounded blur-2xl transition-opacity duration-700 ${hoveredId === product.id ? "opacity-100" : "opacity-0"
-                                }`} />
-
                             {/* Product Card */}
-                            <div className="relative aspect-[3/4] overflow-hidden bg-zinc-950 border border-white/10 group-hover:border-white/30 transition-all duration-500">
-                                {/* Image */}
+                            <div className="relative aspect-[3/4] overflow-hidden bg-card border border-border group-hover:border-foreground/30 transition-all duration-500 shadow-sm group-hover:shadow-xl">
+                                {/* Image - No grayscale for clear visibility */}
                                 <div
-                                    className={`absolute inset-0 bg-cover bg-center grayscale transition-all duration-700 ${hoveredId === product.id ? "scale-110 grayscale-0 brightness-110" : "scale-100"
+                                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ${hoveredId === product.id ? "scale-110" : "scale-100"
                                         }`}
                                     style={{ backgroundImage: `url(${product.image})` }}
                                 />
 
-                                {/* Gradient Overlay */}
-                                <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent transition-all duration-500 ${hoveredId === product.id ? "opacity-80" : "opacity-100"
+                                {/* Subtle gradient overlay */}
+                                <div className={`absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent transition-all duration-500 ${hoveredId === product.id ? "opacity-90" : "opacity-60"
                                     }`} />
 
-                                {/* Badge with premium animation */}
+                                {/* Badge */}
                                 <div className="absolute top-4 left-4">
-                                    <div className="relative">
-                                        <div className="absolute inset-0 bg-red-600 blur-md animate-pulse" />
-                                        <span className="relative px-3 py-1.5 bg-red-600 text-white text-xs font-bold tracking-wider uppercase shadow-2xl border border-red-400/50">
-                                            {product.badge}
-                                        </span>
-                                    </div>
+                                    <span className="px-3 py-1.5 bg-foreground text-background text-xs font-bold tracking-wider uppercase">
+                                        {product.badge}
+                                    </span>
                                 </div>
 
                                 {/* Rating Stars */}
                                 <div className="absolute top-4 right-4">
-                                    <div className="px-2 py-1 bg-black/80 backdrop-blur-sm border border-white/20 flex items-center gap-1">
-                                        <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                                        <span className="text-xs font-mono text-white">{product.rating}</span>
+                                    <div className="px-2 py-1 bg-background/90 backdrop-blur-sm border border-border flex items-center gap-1">
+                                        <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                                        <span className="text-xs font-mono text-foreground">{product.rating}</span>
                                     </div>
                                 </div>
 
-                                {/* Stock Counter with urgency */}
+                                {/* Stock Counter */}
                                 <div className={`absolute bottom-4 left-4 transition-all duration-500 ${hoveredId === product.id ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                                     }`}>
-                                    <div className="px-3 py-1.5 bg-black/90 backdrop-blur-sm border border-white/20">
-                                        <p className={`text-xs font-mono font-bold ${product.stock < 10 ? "text-red-400" : "text-white"}`}>
+                                    <div className="px-3 py-1.5 bg-background/90 backdrop-blur-sm border border-border">
+                                        <p className={`text-xs font-mono font-bold ${product.stock < 10 ? "text-brand" : "text-foreground"}`}>
                                             Only {product.stock} left
                                         </p>
                                     </div>
                                 </div>
 
-                                {/* Quick Shop - Premium Hover Effect */}
+                                {/* Quick Shop Button */}
                                 <div className={`absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ${hoveredId === product.id ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
                                     }`}>
-                                    <button className="w-full py-3.5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-gradient-to-r hover:from-red-600 hover:to-black hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn border border-white/20">
+                                    <button className="w-full py-3.5 bg-foreground text-background font-bold text-sm tracking-widest uppercase hover:bg-brand transition-all duration-300 flex items-center justify-center gap-2">
                                         Quick Shop
-                                        <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
+                                        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                                     </button>
                                 </div>
                             </div>
@@ -141,52 +128,51 @@ export function FeaturedProducts() {
                             {/* Product Info */}
                             <div className="mt-6 space-y-3">
                                 <div className="flex items-center gap-2">
-                                    <div className="w-6 h-px bg-gradient-to-r from-red-500 to-transparent" />
-                                    <p className="text-xs text-red-500 font-bold tracking-wider uppercase">
+                                    <div className="w-6 h-px bg-gradient-to-r from-brand to-transparent" />
+                                    <p className="text-xs text-brand font-bold tracking-wider uppercase">
                                         {product.category}
                                     </p>
                                 </div>
-                                <h3 className="text-xl font-heading font-bold text-white uppercase tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-red-500 group-hover:to-white transition-all duration-300">
+                                <h3 className="text-xl font-heading font-bold text-foreground uppercase tracking-tight group-hover:text-brand transition-colors duration-300">
                                     {product.name}
                                 </h3>
                                 <div className="flex items-baseline gap-3">
-                                    <p className="text-2xl font-mono text-white font-bold">
+                                    <p className="text-2xl font-mono text-foreground font-bold">
                                         {product.price}
                                     </p>
-                                    <span className="text-xs text-zinc-600 uppercase tracking-wider">inclusive of all taxes</span>
+                                    <span className="text-xs text-muted-foreground uppercase tracking-wider">inclusive of all taxes</span>
                                 </div>
                             </div>
                         </Link>
                     ))}
                 </div>
 
-                {/* View All CTA with Premium Effect */}
+                {/* View All CTA */}
                 <div className="mt-20 text-center">
                     <Link
                         href="/shop"
-                        className="group inline-flex items-center gap-4 px-12 py-5 border-2 border-white/20 text-white font-bold text-sm tracking-widest uppercase hover:border-white hover:bg-white hover:text-black transition-all duration-500 relative overflow-hidden"
+                        className="group inline-flex items-center gap-4 px-12 py-5 border border-border text-foreground font-bold text-sm tracking-widest uppercase hover:border-foreground hover:bg-foreground hover:text-background transition-all duration-500 relative overflow-hidden"
                     >
                         <span className="relative z-10">Explore Full Collection</span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-red-600/20 to-transparent transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                         <ArrowRight className="w-5 h-5 relative z-10 transform group-hover:translate-x-2 transition-transform" />
                     </Link>
                 </div>
 
-                {/* Premium Trust Signal */}
-                <div className="mt-16 pt-12 border-t border-white/5 flex items-center justify-center gap-12">
+                {/* Trust Signals */}
+                <div className="mt-16 pt-12 border-t border-border flex items-center justify-center gap-12">
                     <div className="text-center">
-                        <p className="text-3xl font-mono font-black text-white mb-1">100%</p>
-                        <p className="text-xs text-zinc-600 uppercase tracking-wider">Authentic</p>
+                        <p className="text-3xl font-mono font-black text-foreground mb-1">100%</p>
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider">Authentic</p>
                     </div>
-                    <div className="w-px h-8 bg-white/10" />
+                    <div className="w-px h-8 bg-border" />
                     <div className="text-center">
-                        <p className="text-3xl font-mono font-black text-white mb-1">24/7</p>
-                        <p className="text-xs text-zinc-600 uppercase tracking-wider">Support</p>
+                        <p className="text-3xl font-mono font-black text-foreground mb-1">24/7</p>
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider">Support</p>
                     </div>
-                    <div className="w-px h-8 bg-white/10" />
+                    <div className="w-px h-8 bg-border" />
                     <div className="text-center">
-                        <p className="text-3xl font-mono font-black text-white mb-1">FREE</p>
-                        <p className="text-xs text-zinc-600 uppercase tracking-wider">Shipping</p>
+                        <p className="text-3xl font-mono font-black text-foreground mb-1">FREE</p>
+                        <p className="text-xs text-muted-foreground uppercase tracking-wider">Shipping</p>
                     </div>
                 </div>
             </div>

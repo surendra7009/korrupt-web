@@ -28,19 +28,19 @@ const CRAFTSMANSHIP_DETAILS = [
 
 export function CraftsmanshipShowcase() {
     return (
-        <section className="relative py-32 bg-zinc-950">
+        <section className="relative py-32 bg-card">
             <div className="container mx-auto px-6">
                 {/* Section Header */}
                 <div className="mb-20 max-w-3xl">
-                    <p className="text-xs font-bold tracking-[0.3em] text-zinc-600 uppercase mb-4">
+                    <p className="text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase mb-4">
                         Uncompromising Quality
                     </p>
-                    <h2 className="text-5xl md:text-7xl font-heading font-black text-white uppercase tracking-tighter leading-none mb-6">
+                    <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground uppercase tracking-tighter leading-none mb-6">
                         Engineered
                         <br />
                         To Last
                     </h2>
-                    <p className="text-lg text-zinc-500">
+                    <p className="text-lg text-muted-foreground">
                         Every detail matters. Every choice is intentional. We don't cut corners—we eliminate them entirely.
                     </p>
                 </div>
@@ -54,16 +54,16 @@ export function CraftsmanshipShowcase() {
                                 }`}
                         >
                             {/* Image */}
-                            <div className={`relative aspect-[4/3] overflow-hidden ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                            <div className={`relative aspect-[4/3] overflow-hidden shadow-lg ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                                 <div
-                                    className="absolute inset-0 bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-700"
+                                    className="absolute inset-0 bg-cover bg-center hover:scale-105 transition-all duration-700"
                                     style={{ backgroundImage: `url(${detail.image})` }}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
 
                                 {/* Floating Spec Badge */}
                                 <div className="absolute bottom-6 right-6">
-                                    <div className="px-4 py-2 bg-white text-black">
+                                    <div className="px-4 py-2 bg-foreground text-background">
                                         <p className="text-xs font-mono font-bold uppercase tracking-wider">
                                             {detail.spec}
                                         </p>
@@ -73,36 +73,36 @@ export function CraftsmanshipShowcase() {
 
                             {/* Content */}
                             <div className={`space-y-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                                <div className="inline-flex p-4 bg-red-500/10 border border-red-500/20">
-                                    <detail.icon className="w-8 h-8 text-red-500" />
+                                <div className="inline-flex p-4 bg-brand/10 border border-brand/20">
+                                    <detail.icon className="w-8 h-8 text-brand" />
                                 </div>
 
-                                <h3 className="text-3xl md:text-4xl font-heading font-bold text-white uppercase tracking-tight">
+                                <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground uppercase tracking-tight">
                                     {detail.title}
                                 </h3>
 
-                                <p className="text-lg text-zinc-400 leading-relaxed">
+                                <p className="text-lg text-muted-foreground leading-relaxed">
                                     {detail.description}
                                 </p>
 
                                 {/* Divider */}
-                                <div className="w-24 h-px bg-gradient-to-r from-red-500 to-transparent" />
+                                <div className="w-24 h-px bg-gradient-to-r from-brand to-transparent" />
                             </div>
                         </div>
                     ))}
                 </div>
 
                 {/* Bottom CTA */}
-                <div className="mt-24 pt-12 border-t border-white/5 text-center">
-                    <p className="text-sm text-zinc-600 uppercase tracking-wider mb-4">
+                <div className="mt-24 pt-12 border-t border-border text-center">
+                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-4">
                         Quality You Can Feel
                     </p>
-                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-white mb-6">
+                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-6">
                         Experience the difference firsthand
                     </h3>
                     <a
                         href="/about"
-                        className="inline-block text-sm text-red-500 font-bold uppercase tracking-wider hover:text-red-400 transition-colors underline underline-offset-4"
+                        className="inline-block text-sm text-brand font-bold uppercase tracking-wider hover:text-brand/80 transition-colors underline underline-offset-4"
                     >
                         Learn More About Our Process
                     </a>

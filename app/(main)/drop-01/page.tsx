@@ -5,7 +5,7 @@ import { DropCountdown } from "@/components/drop/DropCountdown";
 
 export default function Drop01Page() {
     return (
-        <main className="min-h-screen bg-black pt-20">
+        <main className="min-h-screen bg-background pt-20">
             <DropHero />
             <DropCollection />
             <DropStory />
